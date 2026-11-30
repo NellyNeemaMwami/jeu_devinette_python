@@ -26,15 +26,16 @@ def choix_de_difficulte():
             continue
 
         if choix == '1':
-            return 20
+            return 20, 100
         elif choix == '2' :
-            return 10
+            return 10, 200
         elif choix == '3' :
-            return 5
+            return 5, 300
+        # Le premier return est pour le nombre des tentatives et le second est pour le score
                
 # cette fonction permet de jouer au jeu de devinette
 def jeu_devinette():
-    max_tentatives = choix_de_difficulte()
+    max_tentatives , score = choix_de_difficulte()
     tentatives = 0
     nombre_magique = random.randint(1, 100)
     a = demander_nombre()
@@ -44,21 +45,30 @@ def jeu_devinette():
     
         if (a > nombre_magique ) :
             print (' Votre nombre est supérieur au nombre attendu , essayez encore ')
+            
         elif (a < nombre_magique ) :
             print (' Votre nombre est inférieur au nombre attendu , essayez encore')
-        
+            
+        # si le a>nbre magique, on perd 10 points
+        if score >= 10 :
+            score -= 10
+            print ('votre score devient alors :', score)
+        else :
+            score = 0
+            print('votre score actuel est:', score)
         if tentatives == max_tentatives:
             print ('Vous avez  atteint le nombre maximal de tentatives autorisées')
             print ('Le nombre magique était : ', nombre_magique)
             print ('Au plaisir de vous revoir pour une nouvelle aventure')
+            score = 0
             break
         a = demander_nombre()
         tentatives +=1
     if (a == nombre_magique) :
-        print (' Félicitations , vous avez trouvé le nombre magique en ', tentatives, 'tentatives')
+        print (' Félicitations , vous avez trouvé le nombre magique en {} et votre score est de {} points.'.format(tentatives, score ))
         print ('Le maximum de tentatives autorisées était de ', max_tentatives)
         print ('Au plaisir de vous revoir pour une nouvelle partie')
-
-    return tentatives
+    print ('Votre score final est :', score )
+    return score 
 
 résultat = jeu_devinette()
