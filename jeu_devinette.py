@@ -1,21 +1,44 @@
 import random
 # cette fonction permet de demander à l'utilisateur un nombre entre 1 et 100 et de vérifier que l'entrée est valide
 def demander_nombre():
-        while True:
-            try:
-                a = int(input('entrez un nombre entre 1 et 100: '))
-                if a < 1 or a > 100:
-                    print('le nombre doit être compris entre 1 et 100')
-                    continue
-                return a
-            except ValueError:
-                print('invalide')
+    while True:
+        try:
+            a = int(input('entrez un nombre entre 1 et 100: '))
+            if a < 1 or a > 100:
+                print('le nombre doit être compris entre 1 et 100')
+                continue
+            return a
+        except ValueError:
+            print('invalide')
+# cette fonction permet de demander à l'utilisateur de choisir un niveau de difficulté 
+# et de retourner le nombre de tentatives correspondant à ce niveau de difficulté
+def choix_de_difficulte():
+    while True:
+        
+        print('Choisissez votre niveau de difficulté :')
+        print(' 1. Facile')
+        print(' 2. moyen')
+        print(' 3. difficile')
+        choix = input('Choisissez un niveau de difficulté: ')
+        if choix not in ['1','2','3']:
+            # ou if choix != '1' and choix != '2' and choix != '3':
+            print('Le choix doit être 1,2 ou 3')
+            continue
+
+        if choix == '1':
+            return 20
+        elif choix == '2' :
+            return 10
+        elif choix == '3' :
+            return 5
+               
 # cette fonction permet de jouer au jeu de devinette
 def jeu_devinette():
+    max_tentatives = choix_de_difficulte()
     tentatives = 0
+    nombre_magique = random.randint(1, 100)
     a = demander_nombre()
     tentatives +=1
-    nombre_magique = random.randint(1, 100)
     
     while (a != nombre_magique) : 
     
@@ -24,15 +47,16 @@ def jeu_devinette():
         elif (a < nombre_magique ) :
             print (' Votre nombre est inférieur au nombre attendu , essayez encore')
         
-        if tentatives == 20:
-            print ('Vous avez dépassé le nombre de tentatives autorisées')
+        if tentatives == max_tentatives:
+            print ('Vous avez  atteint le nombre maximal de tentatives autorisées')
             print ('Le nombre magique était : ', nombre_magique)
+            print ('Au plaisir de vous revoir pour une nouvelle aventure')
             break
         a = demander_nombre()
         tentatives +=1
     if (a == nombre_magique) :
         print (' Félicitations , vous avez trouvé le nombre magique en ', tentatives, 'tentatives')
-        print ('Le maximum de tentatives autorisées était de 20')
+        print ('Le maximum de tentatives autorisées était de ', max_tentatives)
         print ('Au plaisir de vous revoir pour une nouvelle partie')
 
     return tentatives
