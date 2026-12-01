@@ -1,15 +1,15 @@
 # jeu_devinette_python
-# Python Numbre Guessing Game
+# Python Number Guessing Game
 ## Description 
 This is a number guessing game developed in Python. The computer randomly selects a number between 1 and 100, and the player must guess it.
 
-The user has a limited number of attempys based on his selected level of difficulty.
+The user has a limited number of attempts based on his selected level of difficulty.
 The game provides hints to helps the user (player) find the hidden number.
 ## Features
 - Random number generation between 1 and 100.
 - Three difficulty levels:
   - Easy: 20 attempts and 100 starting points.
-  - Medium:10 attempts and 200 starting points.
+  - Medium: 10 attempts and 200 starting points.
   - Hard: 5 attempts and 300 starting points.
 - Hints indicating whether the guess is higher or lower than the hidden number.
 - Input validation.
@@ -18,12 +18,12 @@ The game provides hints to helps the user (player) find the hidden number.
 - Option to play again without restarting the program.
 ## Technologies Used
 - Python
-- 'random' module
+- random module
 
 ## Python Concepts Practiced
 - Variables and data types.
 - Conditional statements.
-- 'while' loops.
+- while loops.
 - Functions and return values.
 - Input validation.
 - Exception handling ('try' and 'except').
@@ -38,8 +38,6 @@ LinkedIn :https://www.linkedin.com/in/mwami-nelly/
 GitHub: https://github.com/NellyNeemaMwami
 
 ## How to Run the Game
-## How to Run the Game
-
 1. Make sure Python is installed on your computer.
 2. Open the project using a code editor such as Visual Studio Code (VS Code), or open the project folder in your terminal.
 3. Run the file 'jeu_devinette.py'.
