@@ -14,7 +14,6 @@ def demander_nombre():
 # et de retourner le nombre de tentatives correspondant à ce niveau de difficulté
 def choix_de_difficulte():
     while True:
-        
         print('Choisissez votre niveau de difficulté :')
         print(' 1. Facile')
         print(' 2. moyen')
@@ -24,7 +23,6 @@ def choix_de_difficulte():
             # ou if choix != '1' and choix != '2' and choix != '3':
             print('Le choix doit être 1,2 ou 3')
             continue
-
         if choix == '1':
             return 20, 100
         elif choix == '2' :
@@ -42,14 +40,10 @@ def jeu_devinette():
     tentatives +=1
     
     while (a != nombre_magique) : 
-    
         if (a > nombre_magique ) :
             print (' Votre nombre est supérieur au nombre attendu , essayez encore ')
-            
         elif (a < nombre_magique ) :
             print (' Votre nombre est inférieur au nombre attendu , essayez encore')
-            
-        # si le a>nbre magique, on perd 10 points
         if score >= 10 :
             score -= 10
             print ('votre score devient alors :', score)
@@ -65,10 +59,23 @@ def jeu_devinette():
         a = demander_nombre()
         tentatives +=1
     if (a == nombre_magique) :
-        print (' Félicitations , vous avez trouvé le nombre magique en {} et votre score est de {} points.'.format(tentatives, score ))
+        print (' Félicitations , vous avez trouvé le nombre magique en {} tentatives et votre score est de {} points.'.format(tentatives, score ))
         print ('Le maximum de tentatives autorisées était de ', max_tentatives)
         print ('Au plaisir de vous revoir pour une nouvelle partie')
     print ('Votre score final est :', score )
-    return score 
+    return score
 
-résultat = jeu_devinette()
+# cette fonction va permettre à l'utilisateur de recommancer le jeu 
+def jouer_jeu () :
+    while True :
+        jeu_devinette()
+        while True :
+            choice = input('Souhaitez-vous recommencer une partie? (Oui/non):').lower()
+            if choice == 'oui':
+                break 
+            elif choice == 'non':
+                print ("Merci d'avoir joué. À bientôt !")
+                return 
+            else :
+                print('Réponse non valide. Veuillez répondre par oui ou non')
+jouer_jeu()
